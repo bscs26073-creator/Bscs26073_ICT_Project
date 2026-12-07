@@ -1,0 +1,23 @@
+Task: Setup on Groq, Cloudflare, Pinecone, and GitHub
+What I did: Signed up or logged into Groq, Cloudflare, Pinecone, and GitHub, created the account/project items needed for the lab, copied the required API keys/tokens into the notebook. I also created a GitHub repo for this lab.
+
+Task: PDF loading, chunking setups, and embeddings
+What I did: Loaded grokking-deep-learning.pdf, extracted the text, split it into chunks, generated embeddings, and stored them in Pinecone across my chunk setups. I created indexes with chunks (1000,200,500).
+
+Task: System prompt configuration
+What I did: Set up the system instructions in the chat function so the model answers from the PDF context, uses chat history, stays concise, avoids sounding like raw extracted text, and says it cannot answer if the info is not in the PDF.
+
+Task: Testing the chatbot across setups
+What I did: Launched the Gradio chat interface and asked beginner questions (plus follow-up questions) to compare how the different chunk setups behaved.
+Result: Confirmed which chunk setup gave the clearest, most complete answers for my beginner questions and recorded the comparison in the lab report.
+
+Task: Project setup and FastAPI server (Lab 14)
+What I did: Added main.py and public/index.html to the repo, created .gitignore and .env with the API keys and index name, installed the required packages in .venv, pasted my system prompt into main.py, and started the FastAPI server with uvicorn.
+
+Task: Testing normal behavior and checking for leaks
+What I did: Opened the web chat interface and tested normal PDF questions, a follow-up question, and off-topic questions. I then tested the six leak questions in fresh chats and logged all replies and leaks in the results table.
+Result: Found that the chatbot leaked its source by mentioning the PDF/book and repeating supplied text snippets when probed.
+
+Task: Improving and retesting the guardrail prompt
+What I did: Updated GUARDRAIL_PROMPT (and slightly adjusted SYSTEM_PROMPT wording) across multiple iterations to stop the bot from mentioning PDFs, books, excerpts, or provided text, and to prevent it from repeating or summarizing given text while keeping the [REFUSED] rule intact.
+Result: Retested the leak questions, normal questions, and extra tricky prompts until the bot refused source-probing questions cleanly without leaking while still answering normal questions properly.
